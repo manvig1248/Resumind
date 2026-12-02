@@ -1,1 +1,340 @@
+/*
+ * Resumind - style.css
+ * Colours are CSS variables (:root) so light and dark themes
+ * only need to redefine them.
+ */
 
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+  --bg: #f5f7fb;
+  --card: #fff;
+  --tx: #1b2333;
+  --mu: #667085;
+  --bd: #e3e8f0;
+  --pr: #4f46e5;
+  --pr2: #eef0ff;
+  --ok: #16a34a;
+  --bad: #dc2626;
+  --warn: #d97706;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1420;
+    --card: #171e2e;
+    --tx: #e8ecf4;
+    --mu: #9aa5b8;
+    --bd: #283148;
+    --pr: #818cf8;
+    --pr2: #1e2447;
+    --ok: #4ade80;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1420;
+  --card: #171e2e;
+  --tx: #e8ecf4;
+  --mu: #9aa5b8;
+  --bd: #283148;
+  --pr: #818cf8;
+  --pr2: #1e2447;
+  --ok: #4ade80;
+  --bad: #f87171;
+  --warn: #fbbf24;
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top,0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* ---------- Layout ---------- */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top,0px);
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  z-index: 5;
+}
+
+nav {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  overflow-x: auto;
+}
+
+.logo {
+  font-weight: 800;
+  color: var(--pr);
+  margin-right: 12px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+nav a.nav-link {
+  color: var(--mu);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+nav a.nav-link.active {
+  background: var(--pr2);
+  color: var(--pr);
+  font-weight: 600;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px 16px 60px;
+}
+
+/* ---------- Typography ---------- */
+h1 {
+  font-size: clamp(28px,5vw,44px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+h2 {
+  margin: 0 0 6px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* ---------- Cards and grids ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+}
+
+.muted {
+  color: var(--mu);
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 0 20px;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 0 auto 20px;
+  color: var(--mu);
+}
+
+/* ---------- Buttons and forms ---------- */
+.btn {
+  display: inline-block;
+  background: var(--pr);
+  color: #fff;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.soft {
+  background: var(--pr2);
+  color: var(--pr);
+}
+
+.btn:disabled {
+  opacity: .5;
+}
+
+textarea,input[type=text] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+/* ---------- Skill chips ---------- */
+.chip {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 99px;
+  font-size: 13px;
+  margin: 3px 4px 3px 0;
+  border: 1px solid var(--bd);
+}
+
+.chip.ok {
+  background: color-mix(in srgb,var(--ok) 15%,transparent);
+  color: var(--ok);
+  border-color: transparent;
+}
+
+.chip.missing {
+  background: color-mix(in srgb,var(--bad) 15%,transparent);
+  color: var(--bad);
+  border-color: transparent;
+}
+
+.chip.extra {
+  background: var(--pr2);
+  color: var(--pr);
+  border-color: transparent;
+}
+
+/* ---------- Score ring and progress bars ---------- */
+.ring {
+  --p: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(var(--c,var(--pr)) calc(var(--p)*1%),var(--bd) 0);
+  display: grid;
+  place-items: center;
+  margin: auto;
+}
+
+.ring div {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.career-card {
+  cursor: pointer;
+  border: 2px solid var(--bd);
+  transition: .15s;
+}
+
+.career-card:hover,.career-card.active {
+  border-color: var(--pr);
+  background: var(--pr2);
+}
+
+.bar {
+  height: 10px;
+  background: var(--bd);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--pr);
+  border-radius: 9px;
+  transition: width .3s;
+}
+
+/* ---------- Roadmap tasks ---------- */
+.task {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--bd);
+}
+
+.task:last-child {
+  border: 0;
+}
+
+.task input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: var(--mu);
+}
+
+.day {
+  font-weight: 700;
+  color: var(--pr);
+  min-width: 56px;
+  font-size: 14px;
+}
+
+.check-row {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  padding: 3px 0;
+}
+
+.two-col {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--pr);
+}
+
+footer {
+  text-align: center;
+  color: var(--mu);
+  font-size: 13px;
+  padding: 20px;
+}
